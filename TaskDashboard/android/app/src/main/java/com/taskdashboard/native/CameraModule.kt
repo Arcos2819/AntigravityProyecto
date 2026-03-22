@@ -30,7 +30,7 @@ class CameraModule(private val reactContext: ReactApplicationContext) :
 
     @ReactMethod
     fun takePicture(promise: Promise) {
-        val activity = currentActivity
+        val activity = reactContext.currentActivity
         if (activity == null) {
             promise.reject("NO_ACTIVITY", "No activity found")
             return
@@ -42,7 +42,7 @@ class CameraModule(private val reactContext: ReactApplicationContext) :
         if (ContextCompat.checkSelfPermission(reactContext, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             // Solicitar permiso
             ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.CAMERA), 100)
-            // Note: In a real app we'd wait foronRequestPermissionsResult, but for this test we'll reject if not granted
+            // Note: In a real app we'd wait for onRequestPermissionsResult, but for this test we'll reject if not granted
             // or rely on the fact that the next call might work.
             // Better: rejected if not granted initially
             Toast.makeText(reactContext, "Permiso de cámara requerido", Toast.LENGTH_SHORT).show()
@@ -86,7 +86,7 @@ class CameraModule(private val reactContext: ReactApplicationContext) :
         }
     }
 
-    override fun onActivityResult(activity: Activity?, requestCode: Int, resultCode: Int, data: Intent?) {
+    override fun onActivityResult(activity: Activity, requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == 101) {
             if (resultCode == Activity.RESULT_OK) {
                 val map = Arguments.createMap()
@@ -101,5 +101,5 @@ class CameraModule(private val reactContext: ReactApplicationContext) :
         }
     }
 
-    override fun onNewIntent(intent: Intent?) {}
+    override fun onNewIntent(intent: Intent) {}
 }

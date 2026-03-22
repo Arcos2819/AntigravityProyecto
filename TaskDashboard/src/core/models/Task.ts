@@ -1,5 +1,5 @@
 import { Model } from '@nozbe/watermelondb';
-import { field, text, children, action } from '@nozbe/watermelondb/decorators';
+import { field, text, children, writer } from '@nozbe/watermelondb/decorators';
 
 export default class Task extends Model {
   static table = 'tasks';
@@ -17,14 +17,14 @@ export default class Task extends Model {
 
   @children('task_attachments') attachments!: any; // Replace with correct type later
 
-  @action async toggleCompleted() {
+  @writer async toggleCompleted() {
     await this.update(task => {
       task.completed = !task.completed;
       task.updatedAt = Date.now();
     });
   }
 
-  @action async attachPhoto(uri: string) {
+  @writer async attachPhoto(uri: string) {
     await this.update(task => {
       task.attachmentUri = uri;
       task.updatedAt = Date.now();

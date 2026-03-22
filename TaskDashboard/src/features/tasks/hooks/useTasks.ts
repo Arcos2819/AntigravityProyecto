@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { taskRepository } from '../../../core/repositories/TaskRepository';
-import Task from '../../../core/models/Task';
-import { useFilterStore } from '../../../shared/zustand/useFilterStore';
+import { taskRepository } from '@/core/repositories/TaskRepository';
+import Task from '@/core/models/Task';
+import { useFilterStore } from '@/shared/zustand/useFilterStore';
 
 export const useTasks = () => {
   const [tasks, setTasks] = useState<Task[]>([]);

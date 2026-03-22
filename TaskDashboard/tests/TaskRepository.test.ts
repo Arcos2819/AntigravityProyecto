@@ -1,5 +1,5 @@
-import { taskRepository } from '../src/core/repositories/TaskRepository';
-import { database } from '../src/core/database';
+import { taskRepository } from '@/core/repositories/TaskRepository';
+import { database } from '@/core/database';
 
 // Mock database and repository if necessary, but here we show the structure
 describe('TaskRepository', () => {

@@ -1,6 +1,6 @@
 import { Q } from '@nozbe/watermelondb';
-import { database } from '../database';
-import Task from '../models/Task';
+import { database } from '@/core/database';
+import Task from '@/core/models/Task';
 
 export class TaskRepository {
   private collection = database.get<Task>('tasks');

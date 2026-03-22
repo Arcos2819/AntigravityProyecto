@@ -1,0 +1,37 @@
+﻿
+Welcome to React Native v0.84
+Starting dev server on http://localhost:8081
+
+npx : [31m[1merror[2
+2m[39m [0mlisten 
+EADDRINUSE: address 
+already in use 
+:::8081.[0m
+En línea: 1 Carácter: 1
++ npx react-native 
+start --reset-cache > 
+metro_log.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: ([31m[1merro   
+ r...se :::8081.[    
+0m:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+[0mError: listen EADDRINUSE: address already in use :::8081
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at C:\Users\Emiliano Arcos\Documents\Antigravity_proyecto\TaskDashboard\node_modules\metro\src\index.flow.js:455:14
+    at new Promise (<anonymous>)
+    at earlyPortCheck (C:\Users\Emiliano Arcos\Documents\Antigravity_proyecto\TaskDashboard\node_modules\metro\src\index.flow.js:451:11)
+    at Object.runServer (C:\Users\Emiliano Arcos\Documents\Antigravity_proyecto\TaskDashboard\node_modules\metro\src\index.flow.js:201:9)
+    at Object.runServer [as func] (C:\Users\Emiliano Arcos\Documents\Antigravity_proyecto\TaskDashboard\node_modules\@react-native\community-cli-plugin\dist\commands\start\runServer.js:147:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Command.handleAction (C:\Users\Emiliano Arcos\Documents\Antigravity_proyecto\TaskDashboard\node_modules\@react-native-community\cli\build\index.js:139:9)[0m

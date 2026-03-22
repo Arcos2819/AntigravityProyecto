@@ -1,4 +1,4 @@
-import { SyncService } from '../src/core/sync/SyncService';
+import { SyncService } from '@/core/sync/SyncService';
 
 describe('SyncService', () => {
   it('should fetch from dummyjson and delegate to repository', async () => {

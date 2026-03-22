@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, Switch } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, Switch, PermissionsAndroid, Platform } from 'react-native';
 import withObservables from '@nozbe/with-observables';
-import Task from '../../../core/models/Task';
-import { takePicture } from '../../../shared/native/CameraModule';
+import Task from '@/core/models/Task';
+import { takePicture } from '@/shared/native/CameraModule';
 
 interface TaskItemProps {
   task: Task;
@@ -15,11 +15,28 @@ const TaskItem = ({ task }: TaskItemProps) => {
 
   const handleAttachPhoto = async () => {
     try {
+      if (Platform.OS === 'android') {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.CAMERA,
+          {
+            title: 'Permiso de Cámara',
+            message: 'La aplicación necesita acceso a la cámara para adjuntar fotos.',
+            buttonNeutral: 'Preguntar después',
+            buttonNegative: 'Cancelar',
+            buttonPositive: 'Aceptar',
+          }
+        );
+        if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+          console.warn('Camera permission denied');
+          return;
+        }
+      }
+
       const result = await takePicture();
       if (result?.uri) {
         await task.attachPhoto(result.uri);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Camera failed', error);
     }
   };

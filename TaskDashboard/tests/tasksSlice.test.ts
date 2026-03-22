@@ -1,4 +1,4 @@
-import tasksReducer, { fetchAndSyncTasks } from '../src/features/tasks/store/tasksSlice';
+import tasksReducer, { fetchAndSyncTasks } from '@/features/tasks/store/tasksSlice';
 
 describe('tasksSlice', () => {
   const initialState = {

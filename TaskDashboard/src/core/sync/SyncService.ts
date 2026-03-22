@@ -1,5 +1,5 @@
-import { todosApi } from '../../shared/api/todosApi';
-import { taskRepository } from '../repositories/TaskRepository';
+import { todosApi } from '@/shared/api/todosApi';
+import { taskRepository } from '@/core/repositories/TaskRepository';
 
 export class SyncService {
   static async syncTasks() {

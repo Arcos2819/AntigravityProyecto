@@ -30,11 +30,17 @@ graph LR
 - Android SDK (API 26+)
 - Variables: `ANDROID_HOME`, `JAVA_HOME`
 
-### Instalación
+## Instalación
 ```bash
 npm install
 npx react-native run-android
 ```
+
+## Configuración de Aliases
+El proyecto utiliza el alias `@/` para referenciar la carpeta `src/`. Esto está configurado en:
+- `tsconfig.json` (para tipado y navegación en el IDE)
+- `babel.config.js` (para resolución en runtime vía `babel-plugin-module-resolver`)
+- `jest.config.js` (para resolución en pruebas unitarias)
 
 ## Estructura de Carpetas (Clean Architecture)
 ```text

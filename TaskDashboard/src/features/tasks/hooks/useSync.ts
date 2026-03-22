@@ -1,8 +1,8 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchAndSyncTasks } from '../store/tasksSlice';
-import { selectSyncStatus } from '../store/tasksSelectors';
-import { AppDispatch } from '../../../shared/store/store';
-import { useFilterStore } from '../../../shared/zustand/useFilterStore';
+import { fetchAndSyncTasks } from '@/features/tasks/store/tasksSlice';
+import { selectSyncStatus } from '@/features/tasks/store/tasksSelectors';
+import { AppDispatch } from '@/shared/store/store';
+import { useFilterStore } from '@/shared/zustand/useFilterStore';
 
 export const useSync = () => {
   const dispatch = useDispatch<AppDispatch>();

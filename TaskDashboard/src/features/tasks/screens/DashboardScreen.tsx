@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, RefreshControl, SafeAreaView } from 'react-native';
-import { useTasks } from '../hooks/useTasks';
-import { useSync } from '../hooks/useSync';
-import TaskItem from '../components/TaskItem';
-import FilterTabs from '../components/FilterTabs';
-import SyncStatusBar from '../components/SyncStatusBar';
-import AvatarView from '../../profile/components/AvatarView/AvatarView';
-import { useUser } from '../../../app/providers/UserContext';
+import { useTasks } from '@/features/tasks/hooks/useTasks';
+import { useSync } from '@/features/tasks/hooks/useSync';
+import TaskItem from '@/features/tasks/components/TaskItem';
+import FilterTabs from '@/features/tasks/components/FilterTabs';
+import SyncStatusBar from '@/features/tasks/components/SyncStatusBar';
+import AvatarView from '@/features/profile/components/AvatarView/AvatarView';
+import { useUser } from '@/app/providers/UserContext';
 
 const DashboardScreen = () => {
   const tasks = useTasks();
